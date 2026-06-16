@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* Tasteskill-v2 aligned tokens — calm editorial + Central Asia tile inspiration (lapis/gold/paper), one accent locked, generous space */
+  --paper: #f8f5eb;
+  --paper-light: #fbf8f1;
+  --ink: #1f1a14;
+  --ink-soft: #4a4136;
+  --ink-faint: #8a7d68;
+  --lapis: #1d3461;
+  --lapis-bright: #2b4d8a;
+  --gold: #a07d2c;
+  --gold-soft: #c4a458;
+  --accent: var(--lapis); /* SINGLE accent locked per taste */
+  --line: rgba(31, 26, 20, 0.12);
+  --shadow-soft: 0 1px 0 rgba(31, 26, 20, 0.04), 0 10px 30px -10px rgba(31, 26, 20, 0.12);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
+/* Taste discipline: no Inter default (Geist acceptable here), no em-dashes in UI copy, one accent everywhere, generous whitespace */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans);
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Utility for physical block feel */
+.block-card {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.block-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px -4px rgba(31, 26, 20, 0.15);
+}
+
+.block-card.dragging {
+  transform: scale(1.02) rotate(0.5deg);
+  z-index: 50;
+}
+
+/* Map container for leaflet */
+.leaflet-container {
+  background: var(--paper-light);
+}
+
+/* Actionable panel polish */
+.action-drawer {
+  border-left: 3px solid var(--accent);
+}
+
+/* No cheap meta labels, clean rhythm */
+.section-head {
+  margin-bottom: 1.5rem;
 }
